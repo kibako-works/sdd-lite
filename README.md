@@ -67,7 +67,7 @@ When in doubt, run `/sdd:ask` with what you want to do. It tells you the next co
 /sdd:ask I want to write a design doc
 ```
 
-The overall flow, how to decide the size of a change, and when to use each skill are in [plugins/sdd/skills/ask/guide.md](plugins/sdd/skills/ask/guide.md). That file is the canonical source of the decision criteria ([ADR 0019](docs/adr/0019-language-without-readme-translation.md)).
+The overall flow, how to decide the size of a change, and when to use each skill are in [plugins/sdd/skills/ask/guide.md](plugins/sdd/skills/ask/guide.md). That file is the canonical source of the decision criteria ([ADR 0020](docs/adr/0020-language-without-readme-translation.md)).
 
 ## Notes
 

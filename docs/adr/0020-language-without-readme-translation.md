@@ -1,13 +1,13 @@
-# 0019. 言語は純正の language 設定と CLAUDE.md の規約に任せ、README の訳は置かない
+# 0020. 言語は純正の language 設定と CLAUDE.md の規約に任せ、README の訳は置かない
 
 - Status: Accepted
 - 日付: 2026-11-29
-- 関連: docs/design/2026-11-trim-rituals.md、docs/adr/0010-native-language.md（これを置き換える）、docs/adr/0017-vision-and-retirement.md
+- 関連: docs/design/2026-11-trim-rituals.md、docs/adr/0010-native-language.md（これを置き換える）、docs/adr/0018-vision-and-retirement-keep-release.md
 
 ## Context（背景）
 - ADR 0010 は、言語を純正の `language` 設定と CLAUDE.md の規約に任せると決め、ADR 0006 から引き継いだ規約の 1 つとして、README の日本語訳 README.ja.md を置き、正本と同じ変更で更新するとした。訳を保守する対象は README.ja.md だけになっていた。
 - README.md を変えるたびに訳を直す手間は、PR テンプレートの確認項目や CONTRIBUTING.md の案内にも広がっている。
-- ADR 0017 は、作者の道具として役に立たない運営の儀式を削る方向にすると決め、その例として README.ja.md の削除を予定に挙げた。作者は README.md（英語）を読める。
+- ADR 0018 は、作者の道具として役に立たない運営の儀式を削る方向にすると決め、その例として README.ja.md の削除を予定に挙げた。作者は README.md（英語）を読める。
 
 ## Decision（決定）
 - README の訳（README.ja.md）を置かないこと。README.md は英語だけで書くこと。
@@ -25,7 +25,7 @@
 
 ## Consequences（結果）
 - 訳を保守する対象が無くなる。README.md を変えるときに訳を直す手間と、訳の更新の漏れが無くなる。
-- 日本語だけを読む利用者には、README が読みにくくなる。ADR 0017 のとおり、利用者を増やすための作業は目的にしない。
+- 日本語だけを読む利用者には、README が読みにくくなる。ADR 0018 のとおり、利用者を増やすための作業は目的にしない。
 - 既存の README.ja.md へのリンク（外部のページなど）は切れる。
 - スキルのディレクトリの外を読まない決定は、純正の機能でスキルのディレクトリの外を安全に読めるようになったら見直す（ADR 0010 から引き継ぐ）。
 - ADR 0010 は Superseded になる。

@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Checks the budgets in ADR 0018 and prints every violation and warning.
+# Checks the budgets in ADR 0019 and prints every violation and warning.
 # Usage: bash .github/scripts/check-principles.sh [--strict] [repository root]
 # A reviewed date older than the limit is a warning (exit 0); --strict counts it as a violation.
 # Set CHECK_TODAY=YYYY-MM-DD to override today's date.
 set -u
 
-# Budgets (ADR 0018)
+# Budgets (ADR 0019)
 MAX_COMPONENTS=6
 MAX_GUIDE_LINES=160
 MAX_REVIEWED_DAYS=60
@@ -109,7 +109,7 @@ for f in "${files[@]}"; do
 done
 
 if [ "$failures" -gt 0 ]; then
-  echo "Found $failures budget violation(s). See docs/adr/0018-principles-reviewed-warning.md."
+  echo "Found $failures budget violation(s). See docs/adr/0019-principles-reviewed-warning.md."
   exit 1
 fi
 if [ "$warnings" -gt 0 ]; then

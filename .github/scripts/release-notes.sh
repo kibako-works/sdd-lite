@@ -4,7 +4,7 @@
 #   bash .github/scripts/release-notes.sh X.Y.Z           # print the notes only
 #   bash .github/scripts/release-notes.sh --create X.Y.Z  # create the release vX.Y.Z
 # --create needs the tag vX.Y.Z on GitHub already; it never creates a tag (--verify-tag).
-# --create first runs check-principles.sh --strict and stops if any reviewed date is too old (ADR 0018).
+# --create first runs check-principles.sh --strict and stops if any reviewed date is too old (ADR 0019).
 # The check reads the working tree, so run --create on the tagged commit with no uncommitted changes.
 # Only the topmost version in CHANGELOG.md is marked as the latest release.
 set -euo pipefail
@@ -52,7 +52,7 @@ if [ "$create" -eq 0 ]; then
 fi
 
 if ! bash .github/scripts/check-principles.sh --strict; then
-  echo "Release not created. Fix the budgets above first (ADR 0018)." >&2
+  echo "Release not created. Fix the budgets above first (ADR 0019)." >&2
   exit 1
 fi
 

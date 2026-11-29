@@ -1,6 +1,6 @@
 # 0017. sdd-lite は作者の道具を第一にし、純正が追いついたら規約と雛形だけを残して撤去する
 
-- Status: Accepted
+- Status: Superseded by 0018
 - 日付: 2026-11-29
 - 関連: docs/adr/0009-design-principles.md、docs/adr/0001-record-architecture-decisions.md、docs/adr/0002-distribute-as-plugin.md、docs/adr/0008-main-protection-and-distribution.md、docs/adr/0010-native-language.md、docs/adr/0015-github-release.md
 
@@ -30,7 +30,6 @@
 - reviewed の期限切れを警告だけにすると、見直しを強制する仕組み（ADR 0009 の原則 3）が弱まり、撤去が遅れるおそれがある。代わりの仕組みは、そのデザインドキュメントで決める。
 - この ADR を起票した時点では、ADR 0015・0010・0009 は Accepted のままであり、これまでどおり守る。今後の予定は、別のデザインドキュメントが承認されるまで実施しない。
 - 置き場所を git の外にできるようにすると、`/sdd:ask` と `/sdd:ship` の現在地の判定（docs/design/ の Status など）や、ADR 0001 の「docs/adr/ に連番の ADR がある」という前提に影響が出る。これはそのデザインドキュメントで扱う。
-- 追記（2026-11-29）: 今後の予定の 1 つ目（運営の儀式を削る）は、docs/design/2026-11-trim-rituals.md で扱った。README.ja.md の削除は ADR 0019 で、reviewed の期限切れの警告化は ADR 0018 で行った。GitHub Release の作成はやめずに続けると決めた（ADR 0018）。リリースの手順を、reviewed の見直しの関門に使うためである。ADR 0015 は Accepted のままである。
 
 ## 検証方法（任意）
 - `grep -n '0017' CLAUDE.md` の結果が 1 件以上であること。

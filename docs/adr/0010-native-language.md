@@ -1,6 +1,6 @@
 # 0010. 言語は純正の language 設定と CLAUDE.md の規約に任せる
 
-- Status: Superseded by 0019
+- Status: Superseded by 0020
 - 日付: 2026-10-22
 - 関連: docs/design/2026-10-native-language.md、docs/adr/0006-i18n.md（これを置き換える）、docs/adr/0009-design-principles.md、docs/adr/0004-allow-reading-skill-files.md
 

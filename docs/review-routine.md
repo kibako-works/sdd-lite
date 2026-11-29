@@ -1,6 +1,6 @@
 # 設計原則の週次見直し（Routine の手順書）
 
-週 1 回の Routine（cloud scheduled task）が、この手順書に従って実行する。原則と予算の正本は docs/adr/0018-principles-reviewed-warning.md。
+週 1 回の Routine（cloud scheduled task）が、この手順書に従って実行する。原則と予算の正本は docs/adr/0019-principles-reviewed-warning.md。
 
 ## 守ること
 - コードの変更・コミット・push・PR の作成はしないこと。4 の手順で Issue を立てるかコメントで追記する以外、リポジトリにも GitHub にも書き込まないこと。
@@ -11,7 +11,7 @@
 
 ## 1. 予算を確かめる
 - リポジトリのルートで `bash .github/scripts/check-principles.sh` を実行し、出力と終了コードを控える。
-- reviewed の期限切れは `WARN:` の行で出るだけで、終了コードは 0 のままになる（ADR 0018）。`WARN:` の行があるかも控える。
+- reviewed の期限切れは `WARN:` の行で出るだけで、終了コードは 0 のままになる（ADR 0019）。`WARN:` の行があるかも控える。
 
 ## 2. 純正機能の更新を読む
 - 対象の期間は、実行日の 8 日前から実行日まで（前回の実行と 1 日重ねる）。
