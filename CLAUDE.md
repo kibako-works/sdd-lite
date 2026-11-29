@@ -1,5 +1,6 @@
 # プロジェクト概要
 - 目的：軽量 SDD（デザインドキュメントと ADR）を Claude Code で回すプラグイン `sdd` を、公開マーケットプレイス `sdd-lite` として配布する
+- ビジョンと終わり方（正本は docs/adr/0017-vision-and-retirement.md）：作者自身の道具が第一。純正が追いついたらスキルとエージェントを撤去し、規約と CLAUDE.md の雛形だけを残す。セキュリティの守りは残し、運営の儀式は削る。
 - 技術スタック：Markdown（Claude Code のスキル・サブエージェント）、JSON（プラグインのマニフェスト）
 - 主要ディレクトリ：plugins/sdd/（skills/・agents/・.claude-plugin/）/ .claude-plugin/ … マーケットプレイス定義 / docs/ … デザインドキュメントと ADR
 - 設計原則（正本は docs/adr/0009-design-principles.md）：
