@@ -79,7 +79,7 @@
 - [x] T4: release-notes.sh の `--create` で `check-principles.sh --strict` を先に実行する（要件：REQ-4）
 - [x] T5: docs/review-routine.md の Issue の条件と正本の参照を直す（要件：REQ-5）
 - [x] T6: README.ja.md を削除し、README.md（先頭のリンク、ADR 0010 へのリンクを 0019 に、How to retire の「English and Japanese」）、CONTRIBUTING.md の Language、PR テンプレートの README.ja の行を直す（要件：REQ-6）
-- [ ] T7: CLAUDE.md の設計原則の正本・予算・よく使うコマンド・コーディング規約を 0018・0019 に合わせる（要件：REQ-6・REQ-9）
+- [x] T7: CLAUDE.md の設計原則の正本・予算・よく使うコマンド・コーディング規約を 0018・0019 に合わせる（要件：REQ-6・REQ-9）
 - [ ] T8: plugin.json を 0.7.2 にし、CHANGELOG.md に 0.7.2 の節（README.ja.md の削除、期限切れの警告化、リリース時の確認）を足す
 
 ### 承認後の進め方

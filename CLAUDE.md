@@ -3,17 +3,17 @@
 - ビジョンと終わり方（正本は docs/adr/0017-vision-and-retirement.md）：作者自身の道具が第一。純正が追いついたらスキルとエージェントを撤去し、規約と CLAUDE.md の雛形だけを残す。セキュリティの守りは残し、運営の儀式は削る方向にする（実施は別のデザインドキュメントの承認後。それまでは既存の ADR を守る）。
 - 技術スタック：Markdown（Claude Code のスキル・サブエージェント）、JSON（プラグインのマニフェスト）
 - 主要ディレクトリ：plugins/sdd/（skills/・agents/・.claude-plugin/）/ .claude-plugin/ … マーケットプレイス定義 / docs/ … デザインドキュメントと ADR
-- 設計原則（正本は docs/adr/0009-design-principles.md）：
+- 設計原則（正本は docs/adr/0018-principles-reviewed-warning.md）：
   - 軽さ：承認は設計と PR の 2 回まで。迷ったら軽い方を選ぶ。
   - 純正優先：純正で代替できるものは作らない。足すときは「純正で代替できない理由」と retire-when をデザインドキュメントに書く。
-  - 速やかな撤去：スキルとエージェントは retire-when と reviewed を持ち、予算（合計 6 以下・guide.md 160 行以下・reviewed 60 日以内）を守る。
+  - 速やかな撤去：スキルとエージェントは retire-when と reviewed を持ち、予算（合計 6 以下・guide.md 160 行以下・reviewed 60 日以内）を守る。reviewed の期限切れは CI では警告だけにし、週次の見直しで Issue にし、リリースでは止める。
 
 # よく使うコマンド
 - 検証：`claude plugin validate --strict .`
 - 公開物のチェック（個人情報・不可視の文字）：`bash .github/scripts/check-public-files.sh`
-- 予算チェック：`bash .github/scripts/check-principles.sh`（ADR 0009。CI でも実行する）
+- 予算チェック：`bash .github/scripts/check-principles.sh`（ADR 0018。CI でも実行する。`--strict` を付けると reviewed の期限切れも違反にする）
 - ローカルで試す：`claude --plugin-dir ./plugins/sdd`
-- Release の本文の確認と作成：`bash .github/scripts/release-notes.sh X.Y.Z`（表示だけ）、`bash .github/scripts/release-notes.sh --create X.Y.Z`（ADR 0015）
+- Release の本文の確認と作成：`bash .github/scripts/release-notes.sh X.Y.Z`（表示だけ）、`bash .github/scripts/release-notes.sh --create X.Y.Z`（ADR 0015。先に予算を `--strict` で確かめ、違反があれば作らない。ADR 0018）
 
 # 開発フロー（必ず守る）
 1. 新機能・中規模以上の変更は、実装前に docs/design/ にデザインドキュメントを作る（/sdd:design）。
@@ -48,7 +48,7 @@
 - ADR と矛盾する変更が必要なら、実装前に新しい ADR で既存 ADR を Superseded にする提案をする。
 
 # コーディング規約
-- 利用者向けの文書（README.md・CHANGELOG.md・SKILL.md・エージェント定義・スキルの補助ファイル・マニフェストの description）は英語で書く。README だけは日本語訳（README.ja.md）を置き、訳は正本と同じ変更で更新する。スキルの補助ファイルに言語ごとの版（`.ja.md`）は置かない（ADR 0010）。
+- 利用者向けの文書（README.md・CHANGELOG.md・SKILL.md・エージェント定義・スキルの補助ファイル・マニフェストの description）は英語で書く。README の訳やスキルの補助ファイルの言語ごとの版（`.ja.md`）は置かない（ADR 0019）。
 - 開発用の文書（CLAUDE.md・docs/design/・docs/adr/）とコミットメッセージは日本語で書く。
 - コミットは Conventional Commits（`<型>(<スコープ>): <件名>`、件名は日本語）。スコープはスキル名（ask・init・design・adr・ship・verifier）、全体は `repo`。
 - リリースのたびに plugin.json の `version` を semver で上げ、CHANGELOG.md に追記し、軽量タグ `vX.Y.Z` を付けて push してから、CHANGELOG のその版の節を本文にして GitHub Release を作る（ADR 0015。コマンドは「よく使うコマンド」）。
