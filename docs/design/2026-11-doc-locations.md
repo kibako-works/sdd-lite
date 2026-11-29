@@ -69,7 +69,7 @@
 - [x] T2: init（SKILL.md・claude-md-template.md・adr-0001.md）を直す（要件：REQ-1・REQ-2）
 - [x] T3: design（SKILL.md・template.md）と adr（SKILL.md）を直す（要件：REQ-3）
 - [x] T4: ask の SKILL.md と guide.md を直し、guide.md を 160 行以下に収める（要件：REQ-4・REQ-8）
-- [ ] T5: ship の SKILL.md と verifier を直す（要件：REQ-5・REQ-6・REQ-7）
+- [x] T5: ship の SKILL.md と verifier を直す（要件：REQ-5・REQ-6・REQ-7）
 - [ ] T6: README.md（スキルの表の 2 行、plansDirectory の注意、置き場所の指定と外のディレクトリの許可の短い説明）を直し、plugin.json を 0.8.0 にし、CHANGELOG.md に 0.8.0 の節を足す
 
 ### After approval

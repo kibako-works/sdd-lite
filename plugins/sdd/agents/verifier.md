@@ -14,4 +14,4 @@ You are the verifier. You don't change code.
 3. Run the tests.
 4. Report, in a table, whether each requirement is "met / not met / no test", and point out any violation of an Accepted ADR.
 
-If you are asked to check only consistency with ADRs, skip steps 1-3: read the Accepted ADRs in docs/adr/ and the diff, and report only any violation of an Accepted ADR.
+If you are asked to check only consistency with ADRs, skip steps 1-3: read the Accepted ADRs in the ADR directory you are given (if none is given, the one named by the "ADRs" line of CLAUDE.md, or docs/adr/) and the diff, and report only any violation of an Accepted ADR.
