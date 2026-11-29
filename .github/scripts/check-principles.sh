@@ -15,6 +15,10 @@ if [ "${1:-}" = "--strict" ]; then
   strict=1
   shift
 fi
+if [ "$#" -gt 1 ] || [ "${1:-}" = "--strict" ]; then
+  echo "Usage: bash .github/scripts/check-principles.sh [--strict] [repository root]" >&2
+  exit 2
+fi
 
 ROOT=${1:-.}
 TODAY=${CHECK_TODAY:-$(date +%F)}
