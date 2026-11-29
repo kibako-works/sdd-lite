@@ -1,6 +1,6 @@
 # 0017. sdd-lite は作者の道具を第一にし、純正が追いついたら規約と雛形だけを残して撤去する
 
-- Status: Accepted
+- Status: Superseded by 0018
 - 日付: 2026-11-29
 - 関連: docs/adr/0009-design-principles.md、docs/adr/0001-record-architecture-decisions.md、docs/adr/0002-distribute-as-plugin.md、docs/adr/0008-main-protection-and-distribution.md、docs/adr/0010-native-language.md、docs/adr/0015-github-release.md
 
