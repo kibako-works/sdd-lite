@@ -87,7 +87,7 @@ A "design decision" is a choice someone may later ask "why did we do it this way
 
 Run these from the top. Steps 3-1 to 3-5 run together when you have Claude run `/sdd:ship`. You may also run them one at a time. If you need to check the app's behavior, you can also use the bundled `/verify` skill in 3-1.
 
-`/sdd:ship` first declares the category in one line and scales the steps. A: all steps. B: 3-1 checks only consistency with ADRs, and 3-3 runs only when the diff adds or changes logic. C: skips 3-1 and 3-3, and runs 3-4 as `/code-review low`. The category comes from the design doc (A) or an ADR added on the branch (B; for an ADR directory outside the repository, one modified since the branch started), and C is raised to B if the diff touches places such as runtime configuration, public APIs, dependencies, security, or the "Places needing care" in your CLAUDE.md. To override it, run `/sdd:ship <A|B|C>`. The rules are in ship's `SKILL.md`.
+`/sdd:ship` first declares the category in one line and scales the steps. A: all steps. B: 3-1 checks only consistency with ADRs, and 3-3 runs only when the diff adds or changes logic. C: skips 3-1 and 3-3, and runs 3-4 as `/code-review low`. The category comes from the design doc (A) or an ADR added on the branch (B, also for ADRs kept outside the repository), and C is raised to B if the diff touches places such as runtime configuration, public APIs, dependencies, security, or the "Places needing care" in your CLAUDE.md. To override it, run `/sdd:ship <A|B|C>`. The rules are in ship's `SKILL.md`.
 
 | # | Step | What to run | What to check |
 |---|---|---|---|

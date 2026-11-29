@@ -20,7 +20,7 @@
 # Design decisions
 - Design docs: docs/design/
 - ADRs: docs/adr/
-- <The two lines above are where the sdd skills keep design docs and ADRs. To keep them outside the repository, write a path that starts with ~/ or an absolute path (for example ~/notes/<project>/design/), and let Claude read it with /add-dir or permissions.additionalDirectories. /sdd:ship then leaves them out of commits and PRs>
+- <The two lines above are where the sdd skills keep design docs and ADRs. To keep them outside the repository, use a ~/ or absolute path (e.g. ~/notes/<project>/design/), and let Claude read it with /add-dir or permissions.additionalDirectories. /sdd:ship then leaves them out of commits and PRs>
 - Refer to the ADR directory for past decisions. Don't implement anything that goes against an ADR whose Status is Accepted.
 - If a change contradicts an ADR, propose a new ADR that marks the existing one as Superseded before implementing.
 
