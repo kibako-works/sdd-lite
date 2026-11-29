@@ -65,7 +65,7 @@
 
 ## 5. 実装タスク
 - [x] T0: この計画を docs/design/2026-11-doc-locations.md として保存し、Status を Approved にし、このタスクにチェックを付ける
-- [ ] T1: /sdd:adr で ADR 0021 を起票し（4 の内容。Superseded にする ADR はなし）、ADR 0018 の Consequences に追記する（要件：REQ-1・REQ-5・REQ-6・REQ-8）
+- [x] T1: /sdd:adr で ADR 0021 を起票し（4 の内容。Superseded にする ADR はなし）、ADR 0018 の Consequences に追記する（要件：REQ-1・REQ-5・REQ-6・REQ-8）
 - [ ] T2: init（SKILL.md・claude-md-template.md・adr-0001.md）を直す（要件：REQ-1・REQ-2）
 - [ ] T3: design（SKILL.md・template.md）と adr（SKILL.md）を直す（要件：REQ-3）
 - [ ] T4: ask の SKILL.md と guide.md を直し、guide.md を 160 行以下に収める（要件：REQ-4・REQ-8）
