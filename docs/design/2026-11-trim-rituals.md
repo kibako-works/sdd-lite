@@ -76,7 +76,7 @@
 - [x] T1: /sdd:adr で ADR 0018 を起票し、ADR 0009 の Status を `Superseded by 0018` にする（要件：REQ-7）
 - [x] T2: /sdd:adr で ADR 0019 を起票し、ADR 0010 の Status を `Superseded by 0019` にする。ADR 0017 に追記する（要件：REQ-8）
 - [x] T3: check-principles.sh に WARN と `--strict` を入れ、validate.yml のステップ名を 0018 にする（要件：REQ-1・REQ-2・REQ-3）
-- [ ] T4: release-notes.sh の `--create` で `check-principles.sh --strict` を先に実行する（要件：REQ-4）
+- [x] T4: release-notes.sh の `--create` で `check-principles.sh --strict` を先に実行する（要件：REQ-4）
 - [ ] T5: docs/review-routine.md の Issue の条件と正本の参照を直す（要件：REQ-5）
 - [ ] T6: README.ja.md を削除し、README.md（先頭のリンク、ADR 0010 へのリンクを 0019 に、How to retire の「English and Japanese」）、CONTRIBUTING.md の Language、PR テンプレートの README.ja の行を直す（要件：REQ-6）
 - [ ] T7: CLAUDE.md の設計原則の正本・予算・よく使うコマンド・コーディング規約を 0018・0019 に合わせる（要件：REQ-6・REQ-9）
