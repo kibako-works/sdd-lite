@@ -13,7 +13,7 @@
 ## Decision（決定）
 - 指定の形: CLAUDE.md の雛形の「Design decisions」に `- Design docs: docs/design/` と `- ADRs: docs/adr/` の 2 行を置くこと。スキルとエージェントは、CLAUDE.md（または AGENTS.md）の中の同じ役目の行（言語を問わない）が示す場所を使い、無ければ `docs/design/` と `docs/adr/` を使うこと。設定を解析する仕組みやプラグインの設定は作らないこと。
 - パスは、プロジェクトのルートからの相対パス、絶対パス、`~/` で始まるパスのどれでもよいこと。リポジトリの外のディレクトリは、純正の `/add-dir` か `permissions.additionalDirectories` で読めるようにするよう案内すること。
-- 「外」の定義: プロジェクトの git の作業ツリーの外にある場所、または git に無視される（`git check-ignore`）場所とすること。
+- 「外」の定義: 絶対パスがプロジェクトの git の作業ツリー（`git rev-parse --show-toplevel`）の下に無い場所、または git に無視される（`git check-ignore`）場所とすること。
 - 現在地と区分の判定:
   - Status と未チェックのタスクを grep する判定（`/sdd:ask`、`/sdd:ship` の区分 A）は、場所によらず同じ方法で行うこと。
   - `/sdd:ship` の区分 B は、ADR の場所が外でなければ今までどおり差分で判定すること。外なら、基準のコミット（既定のブランチとの merge-base。既定のブランチの上なら upstream、upstream が無ければ HEAD）の時刻より後に更新された ADR があるかで判定し、見つけた ADR を全文読むこと。
@@ -37,5 +37,5 @@
 ## 検証方法（任意）
 - `grep -n 'Design docs:' plugins/sdd/skills/init/claude-md-template.md` と `grep -n 'ADRs:' plugins/sdd/skills/init/claude-md-template.md` の結果がそれぞれ 1 件であること。
 - `grep -n 'outside the repository' plugins/sdd/skills/ship/SKILL.md` の結果が 1 件以上であること。
-- `` grep -rnE '\.\./|!`' plugins/ `` の結果が 0 件であること（ADR 0020）。
+- `` grep -rnE '\.\./|!`|\$\(' plugins/ `` の結果が 0 件であること（ADR 0020）。
 - `bash .github/scripts/check-principles.sh` が 0 で終わること（ADR 0019）。

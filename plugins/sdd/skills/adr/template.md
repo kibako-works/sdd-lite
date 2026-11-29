@@ -2,7 +2,7 @@
 
 - Status: Proposed | Accepted | Superseded by NNNN
 - Date: YYYY-MM-DD
-- Related: <design doc directory>/...
+- Related: <design doc directory>/... (if the design docs are outside the repository and this ADR isn't, write only "design doc outside the repository")
 
 ## Context
 <The situation and constraints that required a decision>

@@ -2,7 +2,7 @@
 
 - Status: Draft | Approved | Implemented
 - Created: YYYY-MM-DD
-- Related ADRs: <ADR directory>/NNNN-...
+- Related ADRs: <ADR directory>/NNNN-... (if the ADRs are outside the repository and this doc isn't, write only their numbers)
 
 ## 1. Background and goals
 <Why we are building this. The problem to solve and the definition of success>
