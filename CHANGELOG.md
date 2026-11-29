@@ -2,6 +2,14 @@
 
 This file records the changes to this project. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.7.2] - 2026-11-29
+
+### Removed
+- `README.ja.md`, the Japanese translation of the README. The README is now in English only.
+
+### Changed
+- In this repository's CI, a `reviewed` date older than 60 days in a skill or agent is now a warning instead of a failure. The other budgets (the number of skills and agents, the length of `guide.md`, and missing or invalid `retire-when` and `reviewed`) still fail the check. Creating a GitHub Release stops until the warnings are fixed. The skills themselves are unchanged.
+
 ## [0.7.1] - 2026-11-25
 
 ### Added
