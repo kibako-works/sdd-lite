@@ -35,7 +35,7 @@ jobs:
       - name: Check public files
         run: bash .github/scripts/check-public-files.sh
 
-      - name: Check the budgets in ADR 0009
+      - name: Check the budgets in ADR 0018
         run: bash .github/scripts/check-principles.sh
 
       - name: Lint the shell scripts

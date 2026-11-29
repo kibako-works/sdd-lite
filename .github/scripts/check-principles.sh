@@ -1,22 +1,38 @@
 #!/usr/bin/env bash
-# Checks the budgets in ADR 0009 and prints every violation.
-# Usage: bash .github/scripts/check-principles.sh [repository root]
+# Checks the budgets in ADR 0018 and prints every violation and warning.
+# Usage: bash .github/scripts/check-principles.sh [--strict] [repository root]
+# A reviewed date older than the limit is a warning (exit 0); --strict counts it as a violation.
 # Set CHECK_TODAY=YYYY-MM-DD to override today's date.
 set -u
 
-# Budgets (ADR 0009)
+# Budgets (ADR 0018)
 MAX_COMPONENTS=6
 MAX_GUIDE_LINES=160
 MAX_REVIEWED_DAYS=60
+
+strict=0
+if [ "${1:-}" = "--strict" ]; then
+  strict=1
+  shift
+fi
 
 ROOT=${1:-.}
 TODAY=${CHECK_TODAY:-$(date +%F)}
 GUIDE="$ROOT/plugins/sdd/skills/ask/guide.md"
 
 failures=0
+warnings=0
 fail() {
   echo "NG: $1"
   failures=$((failures + 1))
+}
+# Usage: warn <file> <message>. In GitHub Actions, also adds a warning annotation.
+warn() {
+  echo "WARN: $1: $2"
+  if [ "${GITHUB_ACTIONS:-}" = "true" ]; then
+    echo "::warning file=$1::$2"
+  fi
+  warnings=$((warnings + 1))
 }
 
 # Converts YYYY-MM-DD to UTC epoch seconds, with GNU or BSD date.
@@ -79,12 +95,19 @@ for f in "${files[@]}"; do
   fi
   days=$(((today_epoch - reviewed_epoch) / 86400))
   if [ "$days" -gt "$MAX_REVIEWED_DAYS" ]; then
-    fail "$name: reviewed $days days ago ($reviewed, limit $MAX_REVIEWED_DAYS days)"
+    warn "$name" "reviewed $days days ago ($reviewed, limit $MAX_REVIEWED_DAYS days)"
   fi
 done
 
+if [ "$strict" -eq 1 ]; then
+  failures=$((failures + warnings))
+fi
 if [ "$failures" -gt 0 ]; then
-  echo "Found $failures budget violation(s). See docs/adr/0009-design-principles.md."
+  echo "Found $failures budget violation(s). See docs/adr/0018-principles-reviewed-warning.md."
   exit 1
+fi
+if [ "$warnings" -gt 0 ]; then
+  echo "Found $warnings warning(s). Check each retire-when against the built-in features, then update reviewed. Releases stop until then."
+  exit 0
 fi
 echo "OK"
