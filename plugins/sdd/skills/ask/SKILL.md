@@ -15,7 +15,7 @@ This skill only gives guidance. It doesn't run skills or write files. Base the g
 
 1. Read the guide at `${CLAUDE_SKILL_DIR}/guide.md`.
 2. Collect the state needed for the table in section 6 of the guide. Don't read file contents; get only presence and counts, in as few calls as possible.
-   - The design doc directory and the ADR directory are the ones named by the "Design docs" and "ADRs" lines of the project's CLAUDE.md or AGENTS.md (or the lines with the same role); docs/design and docs/adr if there are none.
+   - The design doc directory and the ADR directory are the ones named by the "Design docs" and "ADRs" lines of the project's CLAUDE.md or AGENTS.md (or the lines with the same role, whatever language they are written in); docs/design/ and docs/adr/ if there are none.
    - `ls -d CLAUDE.md <design doc directory> <ADR directory>`
    - Approved design docs: `grep -l '^- Status: Approved' <design doc directory>/*.md`. For each file found, count the unchecked tasks with `grep -cF -- '- [ ]' <file>`.
    - Under git: `git rev-parse --is-inside-work-tree`. If not, don't use the git commands below.

@@ -2,7 +2,7 @@
 
 - Status: Proposed | Accepted | Superseded by NNNN
 - Date: YYYY-MM-DD
-- Related: docs/design/...
+- Related: <design doc directory>/...
 
 ## Context
 <The situation and constraints that required a decision>
