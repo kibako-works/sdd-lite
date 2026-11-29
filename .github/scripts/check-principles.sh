@@ -26,8 +26,13 @@ fail() {
   echo "NG: $1"
   failures=$((failures + 1))
 }
-# Usage: warn <file> <message>. In GitHub Actions, also adds a warning annotation.
+# Usage: warn <file> <message>. With --strict, a violation instead.
+# In GitHub Actions, also adds a warning annotation.
 warn() {
+  if [ "$strict" -eq 1 ]; then
+    fail "$1: $2"
+    return
+  fi
   echo "WARN: $1: $2"
   if [ "${GITHUB_ACTIONS:-}" = "true" ]; then
     echo "::warning file=$1::$2"
@@ -99,15 +104,12 @@ for f in "${files[@]}"; do
   fi
 done
 
-if [ "$strict" -eq 1 ]; then
-  failures=$((failures + warnings))
-fi
 if [ "$failures" -gt 0 ]; then
   echo "Found $failures budget violation(s). See docs/adr/0018-principles-reviewed-warning.md."
   exit 1
 fi
 if [ "$warnings" -gt 0 ]; then
-  echo "Found $warnings warning(s). Check each retire-when against the built-in features, then update reviewed. Releases stop until then."
+  echo "Found $warnings warning(s). Check each retire-when against the built-in features, then update reviewed."
   exit 0
 fi
 echo "OK"
