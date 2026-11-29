@@ -2,7 +2,7 @@
 
 - Status: Draft | Approved | Implemented
 - Created: YYYY-MM-DD
-- Related ADRs: docs/adr/NNNN-...
+- Related ADRs: <ADR directory>/NNNN-...
 
 ## 1. Background and goals
 <Why we are building this. The problem to solve and the definition of success>
@@ -22,7 +22,7 @@
 - Alternatives considered and why they were rejected: (record important ones as ADRs)
 
 ## 5. Implementation tasks
-- [ ] T0: Save this plan as docs/design/YYYY-MM-<slug>.md, set Status to Approved, and check this task
+- [ ] T0: Save this plan as <design doc directory>/YYYY-MM-<slug>.md, set Status to Approved, and check this task
 - [ ] T1: <task> (requirements: REQ-1)
 - [ ] T2:
 
