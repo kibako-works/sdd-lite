@@ -1,6 +1,6 @@
 # 運営の儀式を削る（README の訳の廃止と reviewed の期限切れの警告化）
 
-- Status: Approved
+- Status: Implemented
 - 作成日: 2026-11-29
 - 関連 ADR: docs/adr/0017-vision-and-retirement.md、docs/adr/0009-design-principles.md（T1 で Superseded にする）、docs/adr/0010-native-language.md（T2 で Superseded にする）、docs/adr/0015-github-release.md（続ける）、docs/adr/0018-…（T1 で起票）、docs/adr/0019-…（T2 で起票）
 
