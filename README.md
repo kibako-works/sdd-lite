@@ -1,7 +1,5 @@
 # sdd-lite
 
-English | [日本語](README.ja.md)
-
 A marketplace that distributes `sdd`, a plugin for running lightweight SDD (developing with design docs and ADRs) with Claude Code.
 
 ## Overview
@@ -69,7 +67,7 @@ When in doubt, run `/sdd:ask` with what you want to do. It tells you the next co
 /sdd:ask I want to write a design doc
 ```
 
-The overall flow, how to decide the size of a change, and when to use each skill are in [plugins/sdd/skills/ask/guide.md](plugins/sdd/skills/ask/guide.md). That file is the canonical source of the decision criteria ([ADR 0010](docs/adr/0010-native-language.md)).
+The overall flow, how to decide the size of a change, and when to use each skill are in [plugins/sdd/skills/ask/guide.md](plugins/sdd/skills/ask/guide.md). That file is the canonical source of the decision criteria ([ADR 0019](docs/adr/0019-language-without-readme-translation.md)).
 
 ## Notes
 
@@ -97,7 +95,7 @@ Each skill and agent is removed when a Claude Code built-in feature can take its
 ## How to retire
 
 1. Confirm that the built-in feature has arrived.
-2. Delete the skill, and fix the tables in the README (English and Japanese), the steps and command list in guide.md, and the templates. When removing `ask`, move the content of the guide back into the README or elsewhere.
+2. Delete the skill, and fix the tables in the README, the steps and command list in guide.md, and the templates. When removing `ask`, move the content of the guide back into the README or elsewhere.
 3. Bump `version` in `plugin.json` and release.
 4. Users get the change by updating the plugin.
 
