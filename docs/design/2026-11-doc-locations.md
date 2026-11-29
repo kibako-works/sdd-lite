@@ -1,6 +1,6 @@
 # デザインドキュメントと ADR の置き場所を CLAUDE.md で指定できるようにする
 
-- Status: Approved
+- Status: Implemented
 - 作成日: 2026-11-29
 - 関連 ADR: docs/adr/0018-vision-and-retirement-keep-release.md（今後の予定の 2 つ目。T1 で追記）、docs/adr/0001-record-architecture-decisions.md（このリポジトリでは変えない）、docs/adr/0020-language-without-readme-translation.md（スキルのディレクトリの外を読まない決定。変えない）、docs/adr/0019-principles-reviewed-warning.md（予算）、docs/adr/0021-…（T1 で起票）
 
