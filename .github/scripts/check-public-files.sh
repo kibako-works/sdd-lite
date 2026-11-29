@@ -19,9 +19,18 @@ if git grep -nE '/home/[a-z]' -- .; then
   status=1
 fi
 
-# Bidirectional control characters and zero-width characters, which can hide text from reviewers.
-if git grep -nP '[\x{200B}-\x{200F}\x{202A}-\x{202E}\x{2060}-\x{2064}\x{2066}-\x{2069}\x{FEFF}]' -- .; then
+# Bidirectional control characters and zero-width characters, which can hide text from reviewers:
+# U+200B-200F, U+202A-202E, U+2060-2064, U+2066-2069 and U+FEFF, matched as UTF-8 bytes.
+# LC_ALL=C keeps the match independent of the locale (in a non-UTF-8 locale, \x{...} above U+00FF is an error).
+# git grep exits 0 when it finds a match, 1 when it finds none, and more than 1 on an error.
+invisible='\xE2\x80[\x8B-\x8F\xAA-\xAE]|\xE2\x81[\xA0-\xA4\xA6-\xA9]|\xEF\xBB\xBF'
+rc=0
+LC_ALL=C git grep -nP "$invisible" -- . || rc=$?
+if [ "$rc" -eq 0 ]; then
   echo "Found invisible Unicode characters (bidi controls or zero-width characters)."
+  status=1
+elif [ "$rc" -gt 1 ]; then
+  echo "Could not check for invisible Unicode characters (git grep exited with $rc)."
   status=1
 fi
 

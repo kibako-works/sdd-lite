@@ -10,6 +10,9 @@ This file records the changes to this project. Versions follow [Semantic Version
 ### Changed
 - In this repository's CI, a `reviewed` date older than 60 days in a skill or agent is now a warning instead of a failure. The other budgets (the number of skills and agents, the length of `guide.md`, and missing or invalid `retire-when` and `reviewed`) still fail the check. Creating a GitHub Release stops until the warnings are fixed. The skills themselves are unchanged.
 
+### Fixed
+- In this repository, the check for invisible Unicode characters (`check-public-files.sh`) no longer passes silently when `git grep` fails, for example in a non-UTF-8 locale. It now works in any locale and fails if the check can't run.
+
 ## [0.7.1] - 2026-11-25
 
 ### Added
