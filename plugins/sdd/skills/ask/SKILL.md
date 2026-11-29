@@ -15,8 +15,9 @@ This skill only gives guidance. It doesn't run skills or write files. Base the g
 
 1. Read the guide at `${CLAUDE_SKILL_DIR}/guide.md`.
 2. Collect the state needed for the table in section 6 of the guide. Don't read file contents; get only presence and counts, in as few calls as possible.
-   - `ls -d CLAUDE.md docs/design docs/adr`
-   - Approved design docs: `grep -l '^- Status: Approved' docs/design/*.md`. For each file found, count the unchecked tasks with `grep -cF -- '- [ ]' <file>`.
+   - The design doc directory and the ADR directory are the ones named by the "Design docs" and "ADRs" lines of the project's CLAUDE.md or AGENTS.md (or the lines with the same role); docs/design and docs/adr if there are none.
+   - `ls -d CLAUDE.md <design doc directory> <ADR directory>`
+   - Approved design docs: `grep -l '^- Status: Approved' <design doc directory>/*.md`. For each file found, count the unchecked tasks with `grep -cF -- '- [ ]' <file>`.
    - Under git: `git rev-parse --is-inside-work-tree`. If not, don't use the git commands below.
    - Uncommitted changes: `git status --porcelain`
    - Commits not on the default branch: find the default branch with `git symbolic-ref --short refs/remotes/origin/HEAD` (if that fails, whichever of `main` or `master` exists), and count with `git rev-list --count <default branch>..HEAD`. If you are on the default branch, count the commits not yet pushed upstream with `git rev-list --count @{u}..HEAD`.

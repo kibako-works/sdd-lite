@@ -27,13 +27,13 @@ Make sure the project has the following three items. If not, set them up.
 | Required | Role |
 |---|---|
 | `CLAUDE.md` | Project overview, commands, development flow, and conventions |
-| `docs/design/` | Where design docs live |
-| `docs/adr/` | Where ADRs (decision records) live |
+| Design doc directory | Where design docs live (`docs/design/` unless the "Design docs" line of CLAUDE.md names another) |
+| ADR directory | Where ADRs (decision records) live (`docs/adr/` unless the "ADRs" line of CLAUDE.md names another) |
 
 **Setup steps**
 1. Start Claude Code at the project root.
 2. A human runs `/sdd:init`.
-3. Claude proposes a CLAUDE.md (or, if one exists, a diff to append) and the creation of `docs/design/` and `docs/adr/` (including ADR `0001`).
+3. Claude proposes a CLAUDE.md (or, if one exists, a diff to append) and the creation of the two directories (including ADR `0001`). To keep them outside the repository, change the two lines in the draft.
 4. Check that "Common commands" lists the test, lint, and run commands and "Places needing care" lists the risky paths (or "none"), then approve. Approving writes the files. Nothing is committed.
 
 ## 1. Decide the size of the change
@@ -56,7 +56,7 @@ A "design decision" is a choice someone may later ask "why did we do it this way
 2. A human types `/sdd:design`, then pastes the feature name or summary as the argument.
 3. Answer Claude's questions in Plan Mode.
 4. Review the plan Claude writes in the design doc form. Check that it has requirements (REQ-n), non-goals, implementation tasks (Tn), verification methods, the file name in T0, and the After approval part, which lists the only cases where Claude stops after approval.
-5. Approve the plan in Plan Mode. Claude's first task, T0, saves it as `docs/design/YYYY-MM-<slug>.md` with Status: Approved. T0 is in the plan, so this also works if you clear the context when approving. Claude then goes on to T1 without stopping.
+5. Approve the plan in Plan Mode. Claude's first task, T0, saves it as `YYYY-MM-<slug>.md` in the design doc directory with Status: Approved. T0 is in the plan, so this also works if you clear the context when approving. Claude then goes on to T1 without stopping.
 6. If the plan has a task to record an ADR (right after T0), Claude saves it without asking. Review it with the PR.
 7. Go to step 2-D.
 
@@ -64,7 +64,7 @@ A "design decision" is a choice someone may later ask "why did we do it this way
 
 1. Have Claude run `/sdd:adr <decision title>` (a human may type it instead).
 2. Review the ADR draft Claude shows. Check that it has Context, Decision, and Consequences, and that it doesn't contradict existing ADRs.
-3. Approve it. It is saved as `docs/adr/NNNN-<slug>.md`.
+3. Approve it. It is saved as `NNNN-<slug>.md` in the ADR directory.
 4. Go to step 2-C.
 
 ### 2-C. Small, with no decision (including the continuation of 2-B)
@@ -87,7 +87,7 @@ A "design decision" is a choice someone may later ask "why did we do it this way
 
 Run these from the top. Steps 3-1 to 3-5 run together when you have Claude run `/sdd:ship`. You may also run them one at a time. If you need to check the app's behavior, you can also use the bundled `/verify` skill in 3-1.
 
-`/sdd:ship` first declares the category in one line and scales the steps. A: all steps. B: 3-1 checks only consistency with ADRs, and 3-3 runs only when the diff adds or changes logic. C: skips 3-1 and 3-3, and runs 3-4 as `/code-review low`. The category comes from the design doc (A) or an ADR added on the branch (B), and C is raised to B if the diff touches places such as runtime configuration, public APIs, dependencies, security, or the "Places needing care" in your CLAUDE.md. To override it, run `/sdd:ship <A|B|C>`. The rules are in ship's `SKILL.md`.
+`/sdd:ship` first declares the category in one line and scales the steps. A: all steps. B: 3-1 checks only consistency with ADRs, and 3-3 runs only when the diff adds or changes logic. C: skips 3-1 and 3-3, and runs 3-4 as `/code-review low`. The category comes from the design doc (A) or an ADR added on the branch (B; for an ADR directory outside the repository, one modified since the branch started), and C is raised to B if the diff touches places such as runtime configuration, public APIs, dependencies, security, or the "Places needing care" in your CLAUDE.md. To override it, run `/sdd:ship <A|B|C>`. The rules are in ship's `SKILL.md`.
 
 | # | Step | What to run | What to check |
 |---|---|---|---|
@@ -112,6 +112,7 @@ Run these from the top. Steps 3-1 to 3-5 run together when you have Claude run `
 | Directory not under git | 3-7 | No commit or PR. If you use `/sdd:ship`, stop after 3-1 to 3-5 |
 | No design doc (2-B, 2-C) | 3-1 | B checks only consistency with ADRs, and C skips it. If raised to A, sdd:verifier uses the Plan Mode plan file (by default in `~/.claude/plans/`) and the related ADRs as the requirements |
 | No design doc (2-B, 2-C) | 3-5 | There are no task checkboxes or Status to update. Instead, check that related docs (README or module descriptions) are updated |
+| Design docs or ADRs outside the repository (or ignored by git) | 3-7 | They aren't committed, and the commit messages and PR body don't mention their paths, links, or titles. Let Claude read the directories with `/add-dir` or `permissions.additionalDirectories` |
 | No automated tests | 2-D, 3-2 | Use the alternative checks written in CLAUDE.md (syntax checks, self-tests, and so on) |
 
 ## 5. Command list
@@ -139,7 +140,7 @@ Apply the rows from the top.
 
 | State | Where you are | Next step |
 |---|---|---|
-| Any of CLAUDE.md, `docs/design/`, or `docs/adr/` is missing | Before setup | 0 (`/sdd:init`) |
+| Any of CLAUDE.md, the design doc directory, or the ADR directory is missing | Before setup | 0 (`/sdd:init`) |
 | There is a design doc whose Status is Approved | Implementing / before completion | If all tasks are checked, 3 (`/sdd:ship`). If unchecked tasks remain, ask how far you've gotten (implementing → 2-D / implementation finished → 3). Tasks are checked in 3-5, so implementation may be finished even with unchecked tasks |
 | No Approved design doc, and there is a diff (uncommitted changes or commits not on the default branch). Or not under git, and the user answered that work is in progress | Work in progress (continuing 2-B or 2-C) | Ask how far you've gotten (no plan yet → 2-C / implementing → 2-D / implementation finished → 3) |
 | No Approved design doc and no diff. Or not under git, and the user answered that work hasn't started | Before starting | 1 (decide the size) |
