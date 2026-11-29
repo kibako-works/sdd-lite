@@ -2,6 +2,15 @@
 
 This file records the changes to this project. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.8.0] - 2026-11-29
+
+### Added
+- You can choose where design docs and ADRs are kept with two lines in your CLAUDE.md, `- Design docs: <directory>` and `- ADRs: <directory>`. Without them, the skills use `docs/design/` and `docs/adr/` as before. `/sdd:init` puts both lines in a new CLAUDE.md, or proposes adding them to an existing one, and creates the directories where they point.
+- The directories can be outside the repository (or ignored by git), for example `~/notes/<project>/design/`. Let Claude read them with `/add-dir` or `permissions.additionalDirectories`. `/sdd:ship` doesn't commit those files and doesn't write their paths, links, titles, or quotes in commit messages or the PR body. For an ADR directory outside the repository, it treats an ADR modified since the branch started as added by the branch (category B).
+
+### Changed
+- `/sdd:ask`, `/sdd:design`, `/sdd:adr`, `/sdd:ship`, and `sdd:verifier` use the directories named in CLAUDE.md. The CLAUDE.md template and the ADR 0001 template that `/sdd:init` writes refer to "the design doc directory" and "the ADR directory" instead of `docs/design/` and `docs/adr/`.
+
 ## [0.7.2] - 2026-11-29
 
 ### Removed
