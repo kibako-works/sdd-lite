@@ -1,6 +1,6 @@
 # 0009. 設計原則：軽さ・純正優先・速やかな撤去・ツール非依存を守り、予算で見張る
 
-- Status: Accepted
+- Status: Superseded by 0018
 - 日付: 2026-10-22
 - 関連: docs/design/2026-10-design-principles.md、docs/adr/0001-record-architecture-decisions.md
 
